@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>智慧金融可信数据空间 · 可信数据空间</title>
+  <link rel="stylesheet" href="portal-template.css" />
+</head>
+<body>
+
+  <!-- 1. 统一全局导航栏 -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="style-a-light.html" class="logo">
+        <span class="logo-mark">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/>
+          </svg>
+        </span>
+        <span>可信数据空间</span>
+      </a>
+      <nav class="nav-links">
+        <a href="style-a-light.html#arch">体系架构</a>
+        <a href="style-a-light.html#base">可信底座</a>
+        <a href="style-a-light.html#features">体系特点</a>
+        <div class="nav-dropdown">
+          <button class="nav-dropdown-trigger" type="button">
+            行业应用
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="mega-menu">
+            <div>
+              <div class="mega-col-title">城市与公共治理</div>
+              <a href="product-detail.html" class="dropdown-item" data-nav="city"><strong>城市可信数据空间</strong><span>公共数据授权运营与全域协同</span></a>
+              <a href="product-detail.html" class="dropdown-item" data-nav="traffic"><strong>智慧交通可信数据空间</strong><span>跨域路网协同与综合运力调度</span></a>
+              <a href="product-bidding.html" class="dropdown-item" data-nav="bidding"><strong>公共资源招投标空间</strong><span>主体资质密核与围标串标审计</span></a>
+            </div>
+            <div>
+              <div class="mega-col-title">民生与个人可信服务</div>
+              <a href="product-detail.html" class="dropdown-item" data-nav="medical"><strong>医疗康养可信数据空间</strong><span>多中心临床科研与医养协同</span></a>
+              <a href="product-detail.html" class="dropdown-item" data-nav="marriage"><strong>婚姻可信核验空间</strong><span>个人授权核验与隐私零泄露</span></a>
+              <a href="product-detail.html" class="dropdown-item" data-nav="talent"><strong>人才背调可信空间</strong><span>学历履历权威核验防造假</span></a>
+            </div>
+            <div>
+              <div class="mega-col-title">金融与产业经济</div>
+              <a href="product-finance.html" class="dropdown-item current" data-nav="finance"><strong>智慧金融可信数据空间</strong><span>普惠信贷风控与多方反欺诈</span></a>
+              <a href="product-detail.html" class="dropdown-item" data-nav="tourism"><strong>区域文旅可信数据空间</strong><span>惠民服务、产业协作与区域治理</span></a>
+            </div>
+          </div>
+        </div>
+      </nav>
+      <div class="nav-actions">
+        <a href="style-a-light.html#base" class="btn btn-slate-outline btn-sm">了解可信底座</a>
+        <button type="button" class="btn btn-primary btn-sm" onclick="openModal()">预约产品演示</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="crumb-bar">
+    <div class="container crumb-inner">
+      <div class="breadcrumb">
+        <a href="style-a-light.html">门户首页</a><span>/</span>
+        <a href="style-a-light.html#products">行业应用</a><span>/</span>
+        <strong id="slot-breadcrumb" style="color: var(--text-primary);"></strong>
+      </div>
+      <a href="style-a-light.html#products" class="crumb-back">← 查看全部行业应用</a>
+    </div>
+  </div>
+
+  <!-- 模块 1：产品首屏 + 产品概览流向图 -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-top">
+        <div class="hero-tag" id="slot-domain"></div>
+        <h1 id="slot-title"></h1>
+        <p class="hero-desc" id="slot-summary"></p>
+        <div class="hero-cta-row">
+          <button type="button" class="btn btn-primary" onclick="openModal()">预约本产品演示</button>
+          <a href="#scenarios" class="btn btn-slate-outline">查看核心业务场景</a>
+          <div class="hero-pillars" id="slot-pillars"></div>
+        </div>
+      </div>
+
+      <div class="overview-diagram-card">
+        <div class="flow-diagram-grid">
+          <div>
+            <div class="flow-col-title" id="slot-left-title"></div>
+            <div class="flow-node-stack" id="slot-left-nodes"></div>
+          </div>
+          <div class="flow-center-stage">
+            <svg class="flow-lines-svg" viewBox="0 0 600 260" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0 44 C85 44, 115 130, 188 130" fill="none" stroke="#94A3B8" stroke-width="1.5"/>
+              <path d="M0 102 C80 102, 115 130, 188 130" fill="none" stroke="#94A3B8" stroke-width="1.5"/>
+              <path d="M0 158 C80 158, 115 130, 188 130" fill="none" stroke="#94A3B8" stroke-width="1.5"/>
+              <path d="M0 216 C85 216, 115 130, 188 130" fill="none" stroke="#94A3B8" stroke-width="1.5"/>
+              <circle cx="188" cy="130" r="4" fill="#FFFFFF" stroke="#64748B" stroke-width="2"/>
+              <path d="M412 130 C485 130, 515 44, 594 44" fill="none" stroke="#D96B74" stroke-width="1.6"/>
+              <path d="M412 130 C485 130, 515 102, 594 102" fill="none" stroke="#D96B74" stroke-width="1.6"/>
+              <path d="M412 130 C485 130, 515 158, 594 158" fill="none" stroke="#D96B74" stroke-width="1.6"/>
+              <path d="M412 130 C485 130, 515 216, 594 216" fill="none" stroke="#D96B74" stroke-width="1.6"/>
+              <circle cx="412" cy="130" r="4" fill="#FFFFFF" stroke="#C21825" stroke-width="2"/>
+              <polygon points="598,44 590,39 590,49" fill="#C21825"/>
+              <polygon points="598,102 590,97 590,107" fill="#C21825"/>
+              <polygon points="598,158 590,153 590,163" fill="#C21825"/>
+              <polygon points="598,216 590,211 590,221" fill="#C21825"/>
+            </svg>
+            <div class="space-orb">
+              <span class="shield-circle">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+              </span>
+              <h3>可信数据空间</h3>
+              <p id="slot-orb-desc"></p>
+            </div>
+          </div>
+          <div>
+            <div class="flow-col-title" id="slot-right-title"></div>
+            <div class="flow-node-stack" id="slot-right-nodes"></div>
+          </div>
+        </div>
+        <div class="overview-footnote">
+          <strong id="slot-footnote-title"></strong>
+          <span id="slot-footnote-desc"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 模块 2：三方角色痛点与破局 -->
+  <section class="band-pain">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-kicker">行业协作难题与破局</div>
+        <h2 class="section-title" id="slot-pain-heading"></h2>
+        <p class="section-desc" id="slot-pain-desc"></p>
+      </div>
+      <div class="pain-columns" id="slot-pains"></div>
+    </div>
+  </section>
+
+  <!-- 模块 3：多端角色服务入口与权限边界 -->
+  <section class="section" id="portals">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-kicker">服务入口与权限边界</div>
+        <h2 class="section-title" id="slot-portals-heading"></h2>
+        <p class="section-desc" id="slot-portals-desc"></p>
+      </div>
+      <div class="portals-grid" id="slot-portals-grid"></div>
+      <div class="portal-base-bar">
+        <span class="portal-base-title">
+          <span class="shield-circle sm">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+          </span>
+          <span>可信数据空间</span>
+        </span>
+        <span class="portal-base-desc" id="slot-portals-base-desc"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       场景展示方案二：左场景目录 + 右极简三节点关系图（单焦点高留白）
+       ========================================================================= -->
+  <section class="section section-scenarios" id="scenarios">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-kicker">核心应用与业务场景</div>
+        <h2 class="section-title">严守金融合规边界下的多方协同场景</h2>
+        <p class="section-desc">面向普惠授信、风险联防与产业金融等核心领域，实现原始数据不出域的高效风控与核验。</p>
+      </div>
+
+      <div class="s2-layout">
+        <div class="s2-menu" id="s2-menu" role="tablist"></div>
+        <div class="s2-stage" id="s2-stage"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 模块 4：四方参与者价值辐射图 -->
+  <section class="section" id="value">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-kicker">参与者价值</div>
+        <h2 class="section-title" id="slot-value-heading"></h2>
+        <p class="section-desc" id="slot-value-desc"></p>
+      </div>
+      <div class="value-radial">
+        <div class="value-side" id="slot-value-left"></div>
+        <div class="value-center-hub">
+          <span class="radial-dot tl"></span><span class="radial-dot tr"></span>
+          <span class="radial-dot bl"></span><span class="radial-dot br"></span>
+          <div class="value-orb">
+            <span class="shield-circle">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+            </span>
+            <strong>可信数据空间</strong>
+          </div>
+        </div>
+        <div class="value-side" id="slot-value-right"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 模块 5：底座支撑 + 合规底线承诺 -->
+  <section class="section section-base">
+    <div class="container">
+      <div class="base-head-row">
+        <div class="section-head">
+          <div class="section-kicker">可信底座支撑</div>
+          <h2 class="section-title">本产品重点调用的底座核心能力</h2>
+          <p class="section-desc">直接复用可信数据空间底座的标准化组件，保障安全、授权与审计机制全行业一致。</p>
+        </div>
+        <a href="style-a-light.html#base" class="btn btn-slate-outline btn-sm">查看完整底座架构 →</a>
+      </div>
+      <div class="base-open-grid" id="slot-base-links"></div>
+      <div class="compliance-pledge">
+        <strong id="slot-pledge-title"></strong>
+        <span id="slot-pledge-desc"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 模块 6：关联行业推荐 + 清爽转化收尾 -->
+  <section class="section">
+    <div class="container">
+      <div class="base-head-row">
+        <div class="section-head">
+          <div class="section-kicker">更多行业应用</div>
+          <h2 class="section-title">同底座体系下的相关行业产品</h2>
+        </div>
+        <a href="style-a-light.html#products" class="btn btn-slate-outline btn-sm">浏览全部八大行业 →</a>
+      </div>
+      <div class="related-grid" id="slot-related"></div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-strip">
+        <div>
+          <h2 id="slot-cta-title"></h2>
+          <p id="slot-cta-desc"></p>
+        </div>
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+          <a href="style-a-light.html" class="btn btn-slate-outline">返回门户首页</a>
+          <button type="button" class="btn btn-primary" onclick="openModal()">立即预约演示</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© 2026 可信数据空间 版权所有</div>
+      <div>安全合规 · 隐私保护 · 服务热线：400-800-8899（工作日 9:00-18:00）</div>
+    </div>
+  </footer>
+
+  <!-- 预约演示弹窗（左右分栏宽幅版） -->
+  <div class="modal-backdrop" id="demo-modal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <div class="modal-visual">
+        <img src="images/demo-modal-visual.png" alt="可信数据空间方案咨询" />
+        <div class="modal-visual-overlay">
+          <div class="modal-visual-bar"></div>
+          <h4>可信数据空间方案咨询</h4>
+          <p>专属解决方案架构师一对一沟通，结合您的行业场景提供系统演示与落地规划。</p>
+        </div>
+      </div>
+      <div class="modal-content">
+        <div class="modal-head">
+          <div>
+            <h3>预约产品演示与方案咨询</h3>
+            <p>填写您的联系方式，我们将在 1 个工作日内与您联系</p>
+          </div>
+          <button class="modal-close" type="button" onclick="closeModal()" aria-label="关闭">×</button>
+        </div>
+        <form id="demo-form" onsubmit="submitForm(event)">
+          <div class="form-group">
+            <label>意向咨询产品</label>
+            <input class="form-control" id="modal-product" type="text" readonly style="background: var(--bg-subtle);" />
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label>您的姓名 <span class="req">*</span></label>
+              <input class="form-control" type="text" required placeholder="请输入姓名" />
+            </div>
+            <div class="form-group">
+              <label>联系电话 <span class="req">*</span></label>
+              <input class="form-control" type="tel" required placeholder="请输入手机或座机号" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>所属单位 / 企业名称 <span class="req">*</span></label>
+            <input class="form-control" type="text" required placeholder="请输入机构或公司名称" />
+          </div>
+          <div class="form-group">
+            <label>电子邮箱 <span class="opt">（选填）</span></label>
+            <input class="form-control" type="email" placeholder="用于接收方案资料或会议日程" />
+          </div>
+          <div class="form-group">
+            <label>咨询意向 <span class="opt">（选填）</span></label>
+            <textarea class="form-control" rows="3" placeholder="可简述您关注的业务场景、对接需求或期望演示的重点内容"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 4px;">提交预约申请</button>
+        </form>
+        <div class="submit-success" id="submit-success">
+          <div style="width:52px; height:52px; margin:0 auto 16px; border-radius:50%; background:var(--brand-soft); color:var(--brand); display:grid; place-items:center; font-size:24px; font-weight:700;">✓</div>
+          <h4 style="font-size:19px; margin-bottom:10px;">预约申请已提交</h4>
+          <p style="font-size:14px; color:var(--text-secondary); margin-bottom:22px;">我们的行业解决方案顾问将在 1 个工作日内与您联系，安排专属产品演示。</p>
+          <button type="button" class="btn btn-slate-outline btn-sm" onclick="closeModal()">返回浏览页面</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="portal-template.js"></script>
+  <script>
+    initIndustryTemplate({
+      key: 'finance',
+      domainLabel: '金融与产业经济 · 金融行业应用',
+      title: '智慧金融可信数据空间',
+      summary: '连接商业银行、持牌征信机构、产业链核心企业与政务公共数据节点，在原始业务明细不出域的前提下，高效支撑普惠信贷授信、跨机构反欺诈联防与供应链金融核验。',
+      pillars: ['普惠授信', '联合风控', '合规审计'],
+      overviewDiagram: {
+        leftTitle: '接入数据节点',
+        leftNodes: ['政务公共数据', '银行内部风控库', '持牌征信机构', '产业链贸易节点'],
+        orbDesc: '主体授权校验与密态计算\n仅输出最小化风控结论',
+        rightTitle: '金融应用',
+        rightNodes: ['小微普惠授信', '反欺诈联防', '贸易背景核验', '监管穿透审计'],
+        footnoteTitle: '原始明细零出域',
+        footnoteDesc: '多方风控特征在可信执行环境中完成融合计算，参与机构仅获取授权范围内的评估分值与风险标识。'
+      },
+      painSection: {
+        heading: '金融数据协作中，风险控制与合规安全如何兼得？',
+        desc: '信用画像分散在政务、征信与金融机构之间，传统明文对接模式既难以满足金融监管红线，也制约了普惠金融效率。',
+        items: [
+          {
+            role: '商业银行与信贷机构',
+            question: '中小微企业缺乏抵押物，如何精准评估真实信用？',
+            cause: '银行仅凭内部流水难以刻画小微企业完整经营态势，外部多源数据又因安全顾虑难以合规引入。',
+            fix: '经借款企业线上授权，在可信沙箱中融合政务税务、水电与经营特征，输出精准信用评级结论。'
+          },
+          {
+            role: '金融行业监管部门',
+            question: '外部数据调用链条长，如何核验授权真实有效？',
+            cause: '传统接口缺乏统一的主体授权凭证校验与留痕机制，难以实现穿透式合规检查。',
+            fix: '每一次特征查询、模型推理与客户授权均自动上链存证，支持随时回溯核查与审计报表导出。'
+          },
+          {
+            role: '数据供给与征信机构',
+            question: '高价值特征提供出去后，如何防止被二次转卖？',
+            cause: '一旦明文批量交付数据，供给方即丧失对数据用途、调用频次和流转范围的控制能力。',
+            fix: '通过源端连接器与数字合约策略，严控调用目的与次数，仅交付单次风控结论而非原始底表。'
+          }
+        ]
+      },
+      portalsSection: {
+        heading: '授权、建模与监管分端协同，守住金融合规底线',
+        desc: '围绕借款主体、金融机构、数据供给方与监管部门建立清晰权限边界，确保权责明晰、过程透明。',
+        items: [
+          { name: '银行风控工作台', action: '发起授权查询与联合建模', user: '金融机构', scope: '获准使用的风控分值与预警', icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V10l7-5 7 5v11"/><path d="M9 21v-5h6v5"/></svg>' },
+          { name: '主体授权端', action: '在线确认数据使用范围与期限', user: '企业与个人客户', scope: '个人授权记录与撤销管理', icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>' },
+          { name: '供数管理端', action: '配置合约策略与源端校验规则', user: '征信与政务供数方', scope: '本方服务调用计量与策略状态', icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>' },
+          { name: '合规审计端', action: '开展授权核查与异常监测', user: '监管与合规部门', scope: '全链路授权凭证与存证日志', icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>' }
+        ],
+        baseDesc: '严格遵循“先授权、后核验、最小化输出”原则，实现金融数据可用不可见、全程可审计。'
+      },
+      valueSection: {
+        heading: '金融数据可信协作能为参与各方带来什么？',
+        desc: '打破金融机构与外部数据间的信任壁垒，让数据要素安全转化为普惠金融与风险防控能力。',
+        left: [
+          { role: '商业银行与金融机构', title: '提升授信效率，降低不良风险', desc: '安全融合多源经营与信用特征，扩大中小微普惠服务覆盖面并强化反欺诈能力。' },
+          { role: '中小微企业与个人', title: '凭真实信用便捷获得融资', desc: '线上自主授权即可完成多维信用核验，减少繁琐纸质证明提交，缩短放款周期。' }
+        ],
+        right: [
+          { role: '金融与行业监管部门', title: '全链穿透审计，守牢风险底线', desc: '实时核验数据来源合法性与客户授权完整性，提升金融数据合规治理效能。' },
+          { role: '政务与持牌数据供给方', title: '保住数据控制权，合规释放价值', desc: '通过源端策略管控确保高敏底表不外流，按约计量参与金融数据服务收益分配。' }
+        ]
+      },
+      baseLinks: [
+        { num: '底座能力 01', name: '隐私计算与可信执行环境', desc: '支撑跨机构联邦风控建模与密文特征核验，确保金融交易明细与征信底表始终留存本地。' },
+        { num: '底座能力 02', name: '可信身份与主体知情授权', desc: '严格核验持牌机构资质与借款主体电子授权书，无有效授权凭证一律拒绝执行计算。' },
+        { num: '底座能力 03', name: '全链路存证与合规审计', desc: '完整记录授权、特征调用与风控结论交付轨迹，满足金融监管部门穿透式现场审查要求。' }
+      ],
+      compliancePledge: {
+        title: '金融合规与隐私底线承诺',
+        desc: '严格落实客户明示授权与目的限定原则，风控模型仅输出必要评估结论，绝不向任何机构留存或透出原始敏感明细。'
+      },
+      relatedProducts: [
+        {
+          href: 'product-detail.html',
+          domain: '金融与产业经济',
+          name: '区域文旅可信数据空间',
+          desc: '协同主管部门、景区与商户数据，覆盖惠民公共服务、产业协作与区域精准治理。',
+          emblemClass: '',
+          iconSvg: '<svg width="24" height="24" viewBox="0 0 40 40" fill="none"><circle cx="28.5" cy="11" r="4.8" fill="#FFFFFF"/><path d="M18 30L26.5 18L36 30H18Z" fill="rgba(255,255,255,0.42)"/><path d="M4 30L15.5 11L27.5 30H4Z" fill="#FFFFFF"/></svg>'
+        },
+        {
+          href: 'product-bidding.html',
+          domain: '城市与公共治理',
+          name: '公共资源招投标空间',
+          desc: '面向招投标全流程提供主体资质核验、关联关系密文排查与评标留痕，有效防范围标串标。',
+          emblemClass: '',
+          iconSvg: '<svg width="24" height="24" viewBox="0 0 40 40" fill="none"><rect x="5" y="30" width="22" height="4.8" rx="2" fill="rgba(255,255,255,0.42)"/><rect x="8.5" y="26.5" width="15" height="3.5" rx="1.2" fill="rgba(255,255,255,0.78)"/><g transform="rotate(-38 17 16)"><rect x="10" y="8" width="14" height="8.5" rx="2" fill="#FFFFFF"/></g><circle cx="30.5" cy="11.5" r="6.5" fill="#FFFFFF"/><path d="M27.6 11.5L29.6 13.5L33.5 9.6" stroke="#C21825" stroke-width="2.4" stroke-linecap="round"/></svg>'
+        },
+        {
+          href: 'style-a-light.html#products',
+          domain: '民生与可信服务',
+          name: '人才背调可信空间',
+          desc: '基于求职者主动授权对接权威学历与履历节点，为用人单位提供真实可信的背景核验。',
+          emblemClass: 'red',
+          iconSvg: '<svg width="24" height="24" viewBox="0 0 40 40" fill="none"><rect x="5" y="5.5" width="23.5" height="27.5" rx="3.5" fill="rgba(255,255,255,0.32)"/><circle cx="13.5" cy="18" r="3" fill="#FFFFFF"/><circle cx="28.5" cy="27.5" r="7.5" fill="#FFFFFF"/><path d="M25.3 27.5L27.5 29.7L31.9 25.3" stroke="#C21825" stroke-width="2.5" stroke-linecap="round"/></svg>'
+        }
+      ],
+      ctaTitle: '获取「智慧金融可信数据空间」详细方案与演示环境',
+      ctaDesc: '预约金融行业解决方案专家，结合您所在机构的风控与合规需求规划落地路径。'
+    });
+
+    /* 方案二专属渲染：左场景目录 + 右极简三节点关系图 */
+    const FINANCE_SCENARIOS = [
+      {
+        idx: '场景 01',
+        name: '中小微企业普惠信贷授信',
+        short: '融合政务与经营特征，秒级评估信用风险',
+        headline: '原始税务与经营底表不出域，助力银行高效评估小微信用',
+        lead: '经借款企业线上明示授权，空间在可信执行环境中融合多方经营与信用指标，为银行输出精准授信参考。',
+        leftTitle: '多方数据协同',
+        leftMain: '政务税务 · 银行 · 征信',
+        leftDesc: '保留各自原始底表，按企业授权提供脱敏特征',
+        centerMain: '授权校验 · 密态评分',
+        centerDesc: '核验企业电子授权书，在隔离沙箱内完成联合信用建模',
+        rightTitle: '战略业务成效',
+        rightMain: '普惠信贷精准直达',
+        rightDesc: '缩短授信审批周期，有效缓解小微企业融资难问题',
+        values: [
+          { title: '主体明示授权', desc: '先验签授权凭证，再触发特征计算' },
+          { title: '结果最小化交付', desc: '仅返回信用评分与风险等级结论' },
+          { title: '全链存证审计', desc: '授信依据不可篡改，满足监管核查' }
+        ]
+      },
+      {
+        idx: '场景 02',
+        name: '跨机构反欺诈与反洗钱联防',
+        short: '打破银行间风控孤岛，精准识别异常链路',
+        headline: '不泄露他行客户明细，实现跨机构涉诈风险实时联防',
+        lead: '通过隐私求交与密文规则推理，联动多家金融机构共同识别跨行异常资金流与黑灰产关联特征。',
+        leftTitle: '风险联防参与方',
+        leftMain: '多家商业银行 · 支付机构',
+        leftDesc: '各自留存账户流水与黑名单库，绝不明文互通',
+        centerMain: '隐私求交 · 联合研判',
+        centerDesc: '密态比对跨行高风险关联特征，防止客户隐私泄露',
+        rightTitle: '战略业务成效',
+        rightMain: '涉诈账户精准拦截',
+        rightDesc: '显著提升跨行欺诈识别覆盖率，降低误报损耗',
+        values: [
+          { title: '打破数据孤岛', desc: '变单行防御为跨机构协同联防' },
+          { title: '客户隐私零泄露', desc: '全程密文比对，严守信息安全红线' },
+          { title: '实时预警联动', desc: '快速回传风险等级，辅助交易阻断' }
+        ]
+      },
+      {
+        idx: '场景 03',
+        name: '供应链金融贸易真实性核验',
+        short: '穿透核验订单、发票与物流，防范重复融资',
+        headline: '跨主体核验核心贸易背景，防范虚假交易与重复质押',
+        lead: '连接产业链核心企业、物流仓储与商业银行，在不暴露企业商业单价和客户底账前提下确认贸易真实性。',
+        leftTitle: '产业链协同方',
+        leftMain: '核心企业 · 物流 · 银行',
+        leftDesc: '订单、仓单与结算记录留存各自业务系统',
+        centerMain: '跨源核验 · 合约防重',
+        centerDesc: '按数字合约比对核心贸易要素，识别异常重复融资',
+        rightTitle: '战略业务成效',
+        rightMain: '供应链融资安全提速',
+        rightDesc: '盘活上下游中小企业应收账款，严控操作风险',
+        values: [
+          { title: '商业机密保护', desc: '屏蔽单价配方，仅输出真实性结论' },
+          { title: '防范重复质押', desc: '跨银行核验单据占用状态，杜绝骗贷' },
+          { title: '低门槛快速接入', desc: '轻量连接器平滑对接企业现有系统' }
+        ]
+      },
+      {
+        idx: '场景 04',
+        name: '绿色金融与碳排放信息核验',
+        short: '可信归集企业碳排与能耗指标，支撑绿色信贷',
+        headline: '打通产业碳排与金融评估通道，保障绿色信贷精准贴息',
+        lead: '合规关联工业能耗、环保监管与绿色项目认证数据，为金融机构识别真绿项目与核算碳减排效益提供权威依据。',
+        leftTitle: '绿色数据来源',
+        leftMain: '环保监测 · 能源 · 企业',
+        leftDesc: '多源能耗与减排记录按统一口径本地汇总',
+        centerMain: '口径校验 · 可信存证',
+        centerDesc: '按绿色金融标准核验减排指标并留存可追溯凭证',
+        rightTitle: '战略业务成效',
+        rightMain: '绿色资金精准配置',
+        rightDesc: '防范漂绿风险，高效支撑绿色信贷与转型金融落地',
+        values: [
+          { title: '权威源端核验', desc: '避免人工填报失真，提升数据公信力' },
+          { title: '严控工艺隐私', desc: '只交付碳排核算结论，不透出产线细节' },
+          { title: '政策贴息可溯', desc: '为绿色金融监管与考核提供完整存证' }
+        ]
+      }
+    ];
+
+    let activeS2 = 0;
+    function renderS2() {
+      const menuEl = document.getElementById('s2-menu');
+      menuEl.innerHTML = FINANCE_SCENARIOS.map((s, i) => `
+        <button type="button" class="s2-tab ${i === activeS2 ? 'active' : ''}" data-i="${i}">
+          <div class="s2-tab-idx">${s.idx}</div>
+          <h4>${s.name}</h4>
+          <p>${s.short}</p>
+        </button>
+      `).join('');
+      menuEl.querySelectorAll('.s2-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeS2 = Number(btn.dataset.i);
+          renderS2();
+        });
+      });
+
+      const cur = FINANCE_SCENARIOS[activeS2];
+      document.getElementById('s2-stage').innerHTML = `
+        <div>
+          <div class="s2-kicker">${cur.idx} · ${cur.name}</div>
+          <h3>${cur.headline}</h3>
+          <p class="s2-lead">${cur.lead}</p>
+          <div class="s2-tri-flow">
+            <div class="s2-node">
+              <div class="s2-node-role">${cur.leftTitle}</div>
+              <h5>${cur.leftMain}</h5>
+              <p>${cur.leftDesc}</p>
+            </div>
+            <div class="s2-arrow" aria-hidden="true">
+              <svg width="26" height="16" viewBox="0 0 26 16" fill="none"><path d="M1 8H23M17 2L23.5 8L17 14" stroke="#C21825" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="s2-node center">
+              <div class="s2-node-role">可信数据空间</div>
+              <h5>${cur.centerMain}</h5>
+              <p>${cur.centerDesc}</p>
+            </div>
+            <div class="s2-arrow" aria-hidden="true">
+              <svg width="26" height="16" viewBox="0 0 26 16" fill="none"><path d="M1 8H23M17 2L23.5 8L17 14" stroke="#C21825" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="s2-node">
+              <div class="s2-node-role">${cur.rightTitle}</div>
+              <h5>${cur.rightMain}</h5>
+              <p>${cur.rightDesc}</p>
+            </div>
+          </div>
+        </div>
+        <div class="s2-values">
+          ${cur.values.map(v => `<div class="s2-val-item"><strong>${v.title}</strong><span>${v.desc}</span></div>`).join('')}
+        </div>
+      `;
+    }
+    renderS2();
+  </script>
+</body>
+</html>

@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>方案 B：深浅撞色层级风 · 可信数据空间门户</title>
+  <style>
+    :root {
+      --dark-bg: #0b1120;
+      --dark-surface: #111a2e;
+      --dark-surface-2: #16223b;
+      --dark-border: rgba(148, 163, 184, 0.16);
+      --dark-border-strong: rgba(96, 165, 250, 0.4);
+      --dark-text: #f8fafc;
+      --dark-muted: #94a3b8;
+
+      --light-bg: #ffffff;
+      --light-subtle: #f8fafc;
+      --light-border: #e2e8f0;
+      --light-text: #0f172a;
+      --light-muted: #64748b;
+
+      --brand: #2563eb;
+      --brand-glow: #38bdf8;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Inter", sans-serif;
+      background: var(--light-bg);
+      color: var(--light-text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 84px;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+    /* Dark Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 17, 32, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--dark-border);
+      color: var(--dark-text);
+    }
+    .nav-inner {
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; }
+    .logo-mark {
+      width: 32px; height: 32px; border-radius: 8px;
+      background: linear-gradient(135deg, #2563eb, #06b6d4);
+      display: grid; place-items: center; color: #fff;
+      box-shadow: 0 0 18px rgba(37, 99, 235, 0.45);
+    }
+    .nav-links { display: flex; gap: 28px; font-size: 14px; color: var(--dark-muted); font-weight: 500; }
+    .nav-links a:hover { color: #fff; }
+    .nav-actions { display: flex; gap: 10px; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 18px; border-radius: var(--radius-sm);
+      font-size: 14px; font-weight: 500; cursor: pointer; transition: all 0.2s;
+      border: 1px solid transparent;
+    }
+    .btn-sm { padding: 8px 14px; font-size: 13px; }
+    .btn-primary {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(37, 99, 235, 0.35);
+    }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 22px rgba(37, 99, 235, 0.48); }
+    .btn-ghost-dark {
+      background: rgba(255, 255, 255, 0.06);
+      color: #e2e8f0;
+      border-color: rgba(255, 255, 255, 0.14);
+    }
+    .btn-ghost-dark:hover { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.28); }
+    .btn-outline-light {
+      background: #fff; color: var(--light-text); border-color: #cbd5e1;
+    }
+    .btn-outline-light:hover { border-color: var(--brand); color: var(--brand); }
+
+    /* ================= DARK ZONE: BASE & INFRASTRUCTURE ================= */
+    .dark-zone {
+      background-color: var(--dark-bg);
+      color: var(--dark-text);
+      background-image:
+        radial-gradient(ellipse 65% 45% at 50% 0%, rgba(37, 99, 235, 0.24), transparent 70%),
+        linear-gradient(rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+      background-size: 100% 100%, 40px 40px, 40px 40px;
+      position: relative;
+    }
+
+    .hero { padding: 88px 0 64px; text-align: center; }
+    .badge-dark {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px;
+      font-size: 12px; font-weight: 600;
+      color: #7dd3fc;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      margin-bottom: 22px;
+    }
+    .hero h1 {
+      font-size: 46px; line-height: 1.18; font-weight: 700; letter-spacing: -0.025em;
+      max-width: 820px; margin: 0 auto 18px;
+    }
+    .hero h1 span {
+      background: linear-gradient(90deg, #60a5fa, #38bdf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      font-size: 16px; color: var(--dark-muted);
+      max-width: 640px; margin: 0 auto 30px;
+    }
+    .hero-cta { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+
+    /* Section Header */
+    .section { padding: 72px 0; }
+    .section-head { max-width: 680px; margin-bottom: 36px; }
+    .eyebrow-dark { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #38bdf8; margin-bottom: 8px; }
+    .eyebrow-light { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--brand); margin-bottom: 8px; }
+    .section-title { font-size: 30px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 10px; }
+    .section-desc-dark { font-size: 15px; color: var(--dark-muted); }
+    .section-desc-light { font-size: 15px; color: var(--light-muted); }
+
+    /* Interactive Dark Architecture */
+    .arch-panel {
+      background: rgba(17, 26, 46, 0.82);
+      border: 1px solid var(--dark-border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      backdrop-filter: blur(8px);
+    }
+    .arch-top-bar {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+      padding-bottom: 16px; margin-bottom: 20px;
+      border-bottom: 1px dashed var(--dark-border);
+      font-size: 13px; color: var(--dark-muted);
+    }
+    .arch-top-bar strong { color: #7dd3fc; }
+    .tier-tag {
+      font-size: 12px; color: #cbd5e1; font-weight: 600; margin-bottom: 10px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .tier-tag em {
+      font-style: normal; padding: 2px 8px; border-radius: 4px;
+      background: rgba(56, 189, 248, 0.14); color: #7dd3fc; font-size: 11px;
+    }
+    .arch-row-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .arch-row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+
+    .dark-node {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid var(--dark-border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .dark-node:hover, .dark-node.active {
+      background: rgba(37, 99, 235, 0.16);
+      border-color: #60a5fa;
+      box-shadow: 0 0 0 1px rgba(96, 165, 250, 0.4), 0 8px 24px rgba(37, 99, 235, 0.2);
+      transform: translateY(-2px);
+    }
+    .dark-node.dimmed { opacity: 0.35; }
+    .dark-node h4 { font-size: 14px; font-weight: 600; margin-bottom: 4px; display: flex; justify-content: space-between; }
+    .dark-node p { font-size: 12px; color: var(--dark-muted); }
+
+    .protocol-strip {
+      margin: 18px 0;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(90deg, rgba(37, 99, 235, 0.12), rgba(56, 189, 248, 0.18), rgba(37, 99, 235, 0.12));
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      display: flex; justify-content: space-around; flex-wrap: wrap; gap: 10px;
+      font-size: 12px; color: #7dd3fc; font-weight: 600;
+    }
+
+    /* Dark Base Bento */
+    .dark-bento { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .dark-card {
+      background: var(--dark-surface);
+      border: 1px solid var(--dark-border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      transition: all 0.2s ease;
+    }
+    .dark-card:hover { border-color: var(--dark-border-strong); background: var(--dark-surface-2); }
+    .dark-icon {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: rgba(37, 99, 235, 0.16);
+      border: 1px solid rgba(96, 165, 250, 0.3);
+      color: #60a5fa; display: grid; place-items: center; margin-bottom: 14px;
+    }
+    .dark-card h3 { font-size: 16px; margin-bottom: 8px; }
+    .dark-card p { font-size: 13.5px; color: var(--dark-muted); }
+
+    /* ================= LAYER BOUNDARY DIVIDER ================= */
+    .layer-horizon {
+      background: linear-gradient(180deg, var(--dark-bg) 0%, var(--dark-bg) 50%, var(--light-subtle) 50%, var(--light-subtle) 100%);
+      padding: 18px 0;
+    }
+    .horizon-pill {
+      max-width: 720px;
+      margin: 0 auto;
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: 0 12px 28px rgba(11, 17, 32, 0.16);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .horizon-up { color: #0f172a; }
+    .horizon-down { color: var(--brand); }
+
+    /* ================= LIGHT ZONE: INDUSTRY APPLICATIONS ================= */
+    .light-zone { background: var(--light-subtle); }
+
+    .highlights-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 56px; }
+    .hl-card {
+      background: #fff;
+      border: 1px solid var(--light-border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+    }
+    .hl-card strong { display: block; font-size: 15px; margin-bottom: 6px; color: var(--light-text); }
+    .hl-card span { font-size: 13px; color: var(--light-muted); }
+
+    .product-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .product-card {
+      background: #fff;
+      border: 1px solid var(--light-border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      transition: all 0.22s ease;
+      display: flex; flex-direction: column; justify-content: space-between;
+      position: relative;
+    }
+    .product-card:hover {
+      border-color: var(--accent, var(--brand));
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.08);
+      transform: translateY(-3px);
+    }
+    .p-badge {
+      display: inline-block; font-size: 12px; font-weight: 600;
+      padding: 4px 10px; border-radius: 6px;
+      background: color-mix(in srgb, var(--accent, #2563eb) 10%, white);
+      color: var(--accent, #2563eb);
+      margin-bottom: 12px;
+    }
+    .product-card h3 { font-size: 20px; margin-bottom: 8px; }
+    .product-card p { font-size: 14px; color: #475569; margin-bottom: 16px; }
+    .p-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+    .p-tags span {
+      font-size: 12px; padding: 3px 9px; border-radius: 6px;
+      background: #f1f5f9; color: #475569;
+    }
+    .p-foot {
+      padding-top: 14px; border-top: 1px solid var(--light-border);
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 13px;
+    }
+    .p-link { color: var(--accent, var(--brand)); font-weight: 600; }
+
+    /* Light CTA */
+    .cta-banner {
+      margin-top: 56px;
+      background: #0f172a;
+      color: #fff;
+      border-radius: var(--radius-lg);
+      padding: 40px 44px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;
+    }
+    .cta-banner p { color: #94a3b8; font-size: 14.5px; margin-top: 6px; }
+
+    .footer {
+      background: #fff; border-top: 1px solid var(--light-border);
+      padding: 28px 0; font-size: 13px; color: var(--light-muted);
+    }
+    .footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+    /* Floating Demo Switcher */
+    .demo-switcher {
+      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); z-index: 100;
+      background: rgba(15, 23, 42, 0.94); backdrop-filter: blur(12px); color: #e2e8f0;
+      padding: 6px; border-radius: 999px; display: flex; align-items: center; gap: 4px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.32); border: 1px solid rgba(255, 255, 255, 0.14);
+      max-width: calc(100vw - 24px); overflow-x: auto;
+    }
+    .demo-label { font-size: 11px; color: #94a3b8; padding: 0 10px 0 12px; white-space: nowrap; }
+    .demo-tab { font-size: 12px; font-weight: 500; padding: 7px 14px; border-radius: 999px; color: #cbd5e1; white-space: nowrap; transition: all 0.2s; }
+    .demo-tab:hover { color: #fff; background: rgba(255, 255, 255, 0.08); }
+    .demo-tab.active { background: #2563eb; color: #fff; font-weight: 600; }
+
+    @media (max-width: 960px) {
+      .arch-row-4, .highlights-grid { grid-template-columns: repeat(2, 1fr); }
+      .arch-row-3, .dark-bento, .product-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .hero h1 { font-size: 32px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="logo">
+        <span class="logo-mark">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 2L3 7v10l9 5 9-5V7l-9-5z"/><path d="M12 22V12"/><path d="M21 7l-9 5-9-5"/>
+          </svg>
+        </span>
+        <span>可信数据空间</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#arch">架构全景</a>
+        <a href="#base">深色底座层</a>
+        <a href="#apps">明亮应用层</a>
+        <a href="product-detail.html?industry=finance">产品详情页示例</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="#apps" class="btn btn-ghost-dark btn-sm">查看行业产品</a>
+        <a href="#cta" class="btn btn-primary btn-sm">预约演示</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- DARK ZONE: Infrastructure & Foundation -->
+  <div class="dark-zone">
+    <section class="hero">
+      <div class="container">
+        <div class="badge-dark">视觉方案 B · 深浅撞色层级风（底座深沉 + 应用明亮）</div>
+        <h1>稳固<span>可信数据空间底座</span><br />托举千行百业数据应用</h1>
+        <p>
+          上半屏用深空蓝传递基础设施的安全、可控与硬核技术底蕴；下半屏切换至明亮洁净的浅色空间，清晰呈现各行业应用的业务价值与落地场景。
+        </p>
+        <div class="hero-cta">
+          <a href="#apps" class="btn btn-primary">直达行业应用矩阵 ↓</a>
+          <a href="#arch" class="btn btn-ghost-dark">体验架构交互联动</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="arch" style="padding-top: 12px;">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow-dark">Infrastructure &amp; Topology · 底座与架构</div>
+          <h2 class="section-title">1 个可信底座 + N 个行业应用</h2>
+          <p class="section-desc-dark">通过视觉明暗分层，强化“统一安全基座向上赋能多样化业务”的产品体系心智。</p>
+        </div>
+
+        <div class="arch-panel">
+          <div class="arch-top-bar">
+            <span>交互提示：<strong>悬停任意卡片</strong>高亮对应的跨层调用关系</span>
+            <span id="status-b">全景视图</span>
+          </div>
+
+          <div class="tier-tag"><em>上层业务</em> 行业应用产品体系</div>
+          <div class="arch-row-4">
+            <div class="dark-node" data-kind="app" data-id="tourism" data-deps="identity,connector,contract,catalog,audit">
+              <h4>智慧文旅空间 <span>↗</span></h4>
+              <p>全域客流预测 · 景区跨业协同</p>
+            </div>
+            <div class="dark-node" data-kind="app" data-id="finance" data-deps="identity,connector,contract,privacy,audit">
+              <h4>智慧金融空间 <span>↗</span></h4>
+              <p>多方联合风控 · 普惠信贷评估</p>
+            </div>
+            <div class="dark-node" data-kind="app" data-id="medical" data-deps="identity,contract,privacy,catalog,audit">
+              <h4>医疗科研空间 <span>↗</span></h4>
+              <p>多中心临床科研 · 专病安全共享</p>
+            </div>
+            <div class="dark-node" data-kind="app" data-id="mfg" data-deps="identity,connector,contract,catalog,privacy">
+              <h4>智能制造空间 <span>↗</span></h4>
+              <p>产业链碳足迹 · 质量协同追溯</p>
+            </div>
+          </div>
+
+          <div class="protocol-strip">
+            <span>↕ 统一数据空间交互协议</span>
+            <span>↕ 数字合约自动校验</span>
+            <span>↕ 跨主体可信加密通道</span>
+          </div>
+
+          <div class="tier-tag"><em>底层基座</em> 可信数据空间核心组件</div>
+          <div class="arch-row-3">
+            <div class="dark-node" data-kind="base" data-id="identity">
+              <h4>身份认证与准入</h4>
+              <p>DID 身份核验与参与方权限体系</p>
+            </div>
+            <div class="dark-node" data-kind="base" data-id="connector">
+              <h4>可信连接器</h4>
+              <p>统一接入网关与端到端加密传输</p>
+            </div>
+            <div class="dark-node" data-kind="base" data-id="contract">
+              <h4>数字合约与使用控制</h4>
+              <p>策略执行引擎，防越权、防二次扩散</p>
+            </div>
+            <div class="dark-node" data-kind="base" data-id="privacy">
+              <h4>隐私计算与 TEE 沙箱</h4>
+              <p>联合建模与密文计算，可用不可见</p>
+            </div>
+            <div class="dark-node" data-kind="base" data-id="catalog">
+              <h4>数据目录与资产登记</h4>
+              <p>元数据发现、确权登记与目录运营</p>
+            </div>
+            <div class="dark-node" data-kind="base" data-id="audit">
+              <h4>全链路存证审计</h4>
+              <p>操作日志不可篡改，满足监管溯源</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="base" style="padding-top: 12px; padding-bottom: 84px;">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow-dark">Core Components · 底座核心能力</div>
+          <h2 class="section-title">高安全、强可控的底层能力矩阵</h2>
+        </div>
+        <div class="dark-bento">
+          <div class="dark-card">
+            <div class="dark-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <h3>策略化使用控制</h3>
+            <p>支持按次数、时间窗、指定算法与输出形态限制数据使用，数据离域仍受控。</p>
+          </div>
+          <div class="dark-card">
+            <div class="dark-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3>多模态隐私计算</h3>
+            <p>内置联邦学习、安全求交与可信执行环境，兼顾高并发计算性能与严格隐私保护。</p>
+          </div>
+          <div class="dark-card">
+            <div class="dark-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </div>
+            <h3>全流程可信存证</h3>
+            <p>从目录发布、合约签署到结果交付全链路留痕，为行业监管与争议仲裁提供依据。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- VISUAL HORIZON: Dark Foundation -> Light Applications -->
+  <div class="layer-horizon">
+    <div class="container">
+      <div class="horizon-pill">
+        <span class="horizon-up">▲ 上方：可信数据空间底座（安全 · 稳固 · 统一标准）</span>
+        <span class="horizon-down">▼ 下方：行业应用产品体系（清晰 · 易用 · 场景落地）</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIGHT ZONE: Industry Applications -->
+  <div class="light-zone">
+    <section class="section" id="apps">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow-light">Industry Applications · 行业应用体系</div>
+          <h2 class="section-title">面向细分行业的开箱即用产品矩阵</h2>
+          <p class="section-desc-light">进入行业应用区后视觉切换为明亮浅色，突出业务场景可读性与各行业的差异化识别度。</p>
+        </div>
+
+        <div class="highlights-grid">
+          <div class="hl-card"><strong>合规默认内置</strong><span>开箱继承底座安全合约与存证审计体系</span></div>
+          <div class="hl-card"><strong>贴合行业标准</strong><span>预置行业数据元模型与合规脱敏策略</span></div>
+          <div class="hl-card"><strong>生态快速接入</strong><span>轻量连接器支持上下游伙伴分钟级入网</span></div>
+          <div class="hl-card"><strong>统一体验扩展</strong><span>独立产品页完整呈现行业功能与业务流</span></div>
+        </div>
+
+        <div class="product-grid">
+          <a href="product-detail.html?industry=tourism" class="product-card" style="--accent: #0d9488;">
+            <div>
+              <span class="p-badge">文化旅游行业</span>
+              <h3>智慧文旅可信数据空间</h3>
+              <p>连接景区、OTA、文旅集团与交通枢纽，在保护游客隐私前提下实现全域客流联合研判与精准营销分润。</p>
+              <div class="p-tags"><span>客流预测</span><span>跨业态权益</span><span>合规分润</span></div>
+            </div>
+            <div class="p-foot">
+              <span style="color:#64748b;">独立介绍页 · 含功能与场景</span>
+              <span class="p-link">进入产品页 →</span>
+            </div>
+          </a>
+
+          <a href="product-detail.html?industry=finance" class="product-card" style="--accent: #2563eb;">
+            <div>
+              <span class="p-badge">金融征信行业</span>
+              <h3>智慧金融联合风控空间</h3>
+              <p>融合银行、征信与政务数据节点，利用隐私计算支撑普惠信贷评估与跨机构反欺诈建模。</p>
+              <div class="p-tags"><span>联合风控</span><span>密文核验</span><span>金融合规</span></div>
+            </div>
+            <div class="p-foot">
+              <span style="color:#64748b;">独立介绍页 · 含功能与场景</span>
+              <span class="p-link">进入产品页 →</span>
+            </div>
+          </a>
+
+          <a href="product-detail.html?industry=medical" class="product-card" style="--accent: #059669;">
+            <div>
+              <span class="p-badge">医疗健康行业</span>
+              <h3>医疗健康可信科研空间</h3>
+              <p>面向三甲医院与药企研发团队，支持多中心临床科研联邦分析与专病队列合规流通。</p>
+              <div class="p-tags"><span>多中心科研</span><span>伦理审批流</span><span>TEE 沙箱</span></div>
+            </div>
+            <div class="p-foot">
+              <span style="color:#64748b;">独立介绍页 · 含功能与场景</span>
+              <span class="p-link">进入产品页 →</span>
+            </div>
+          </a>
+
+          <a href="product-detail.html?industry=mfg" class="product-card" style="--accent: #ea580c;">
+            <div>
+              <span class="p-badge">工业制造行业</span>
+              <h3>产业链制造协同数据空间</h3>
+              <p>助力链主企业与供应商开展碳足迹核算、设备协同维护与质量追溯，保护核心工艺数据不泄露。</p>
+              <div class="p-tags"><span>碳足迹核算</span><span>供应链追溯</span><span>工艺保密</span></div>
+            </div>
+            <div class="p-foot">
+              <span style="color:#64748b;">独立介绍页 · 含功能与场景</span>
+              <span class="p-link">进入产品页 →</span>
+            </div>
+          </a>
+        </div>
+
+        <div class="cta-banner" id="cta">
+          <div>
+            <h3 style="font-size: 24px;">需要针对特定行业的落地架构咨询？</h3>
+            <p>我们的方案架构师可根据您的行业合规要求，演示底座与行业应用的完整部署方案。</p>
+          </div>
+          <div style="display:flex; gap:12px;">
+            <a href="product-detail.html?industry=finance" class="btn btn-ghost-dark">查看行业独立页</a>
+            <a href="#" class="btn btn-primary" onclick="alert('演示预约弹窗：可填写企业名称、意向行业应用与联系方式。'); return false;">立即预约演示</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© 2026 可信数据空间 · 门户视觉方案演示</div>
+      <div>方案 B 特征：深色底座强气场 + 浅色应用高可读，视觉天然区分架构层级</div>
+    </div>
+  </footer>
+
+  <!-- Floating Demo Switcher -->
+  <div class="demo-switcher" aria-label="视觉方案切换">
+    <span class="demo-label">视觉方案切换</span>
+    <a class="demo-tab" href="style-a-light.html">方案 A · 浅色极简</a>
+    <a class="demo-tab active" href="style-b-hybrid.html">方案 B · 深浅撞色</a>
+    <a class="demo-tab" href="style-c-dark.html">方案 C · 深色未来</a>
+    <a class="demo-tab" href="product-detail.html?industry=tourism">行业应用独立页 ↗</a>
+  </div>
+
+  <script>
+    const apps = document.querySelectorAll('[data-kind="app"]');
+    const bases = document.querySelectorAll('[data-kind="base"]');
+    const statusEl = document.getElementById('status-b');
+
+    function clearAll() {
+      apps.forEach(e => e.classList.remove('active', 'dimmed'));
+      bases.forEach(e => e.classList.remove('active', 'dimmed'));
+      statusEl.textContent = '全景视图';
+    }
+
+    apps.forEach(app => {
+      app.addEventListener('mouseenter', () => {
+        const deps = app.dataset.deps.split(',');
+        apps.forEach(e => e.classList.toggle('dimmed', e !== app));
+        app.classList.add('active');
+        bases.forEach(b => {
+          const hit = deps.includes(b.dataset.id);
+          b.classList.toggle('active', hit);
+          b.classList.toggle('dimmed', !hit);
+        });
+        statusEl.textContent = `已联动高亮 ${deps.length} 个底座组件`;
+      });
+      app.addEventListener('mouseleave', clearAll);
+      app.addEventListener('click', () => {
+        window.location.href = `product-detail.html?industry=${app.dataset.id}`;
+      });
+    });
+
+    bases.forEach(base => {
+      base.addEventListener('mouseenter', () => {
+        const id = base.dataset.id;
+        bases.forEach(e => e.classList.toggle('dimmed', e !== base));
+        base.classList.add('active');
+        let c = 0;
+        apps.forEach(a => {
+          const hit = a.dataset.deps.split(',').includes(id);
+          if (hit) c++;
+          a.classList.toggle('active', hit);
+          a.classList.toggle('dimmed', !hit);
+        });
+        statusEl.textContent = `当前底座能力支撑 ${c} 个行业应用`;
+      });
+      base.addEventListener('mouseleave', clearAll);
+    });
+  </script>
+</body>
+</html>

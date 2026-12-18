@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>区域文旅可信数据空间 · 可信数据空间</title>
+  <link rel="stylesheet" href="portal-template.css" />
+</head>
+<body>
+
+  <!-- 1. 统一全局导航栏 -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="style-a-light.html" class="logo">
+        <span class="logo-mark">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/>
+          </svg>
+        </span>
+        <span>可信数据空间</span>
+      </a>
+      <nav class="nav-links">
+        <a href="style-a-light.html#arch">体系架构</a>
+        <a href="style-a-light.html#base">可信底座</a>
+        <a href="style-a-light.html#features">体系特点</a>
+        <div class="nav-dropdown">
+          <button class="nav-dropdown-trigger" type="button">
+            行业应用
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="mega-menu">
+            <div>
+              <div class="mega-col-title">城市与公共治理</div>
+              <a href="product-detail.html" class="dropdown-item" data-nav="city"><strong>城市可信数据空间</strong><span>公共数据授权运营与全域协同</span></a>
+              <a href="product-detail.html" class="dropdown-item" data-nav="traffic"><strong>智慧交通可信数据空间</strong><span>跨域路网协同与综合运力调度</span></a>
+              <a href="product-bidding.html" class="dropdown-item" data-nav="bidding"><strong>公共资源招投标空间</strong><span>主体资质密核与围标串标审计</span></a>
+            </div>
+            <div>
+              <div class="mega-col-title">民生与个人可信服务</div>
+              <a href="product-detail.html" class="dropdown-item" data-nav="medical"><strong>医疗康养可信数据空间</strong><span>多中心临床科研与医养协同</span></a>
+              <a href="product-detail.html" class="dropdown-item" data-nav="marriage"><strong>婚姻可信核验空间</strong><span>个人授权核验与隐私零泄露</span></a>
+              <a href="product-detail.html" class="dropdown-item" data-nav="talent"><strong>人才背调可信空间</strong><span>学历履历权威核验防造假</span></a>
+            </div>
+            <div>
+              <div class="mega-col-title">金融与产业经济</div>
+              <a href="product-finance.html" class="dropdown-item" data-nav="finance"><strong>智慧金融可信数据空间</strong><span>普惠信贷风控与多方反欺诈</span></a>
+              <a href="product-detail.html" class="dropdown-item current" data-nav="tourism"><strong>区域文旅可信数据空间</strong><span>惠民服务、产业协作与区域治理</span></a>
+            </div>
+          </div>
+        </div>
+      </nav>
+      <div class="nav-actions">
+        <a href="style-a-light.html#base" class="btn btn-slate-outline btn-sm">了解可信底座</a>
+        <button type="button" class="btn btn-primary btn-sm" onclick="openModal()">预约产品演示</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="crumb-bar">
+    <div class="container crumb-inner">
+      <div class="breadcrumb">
+        <a href="style-a-light.html">门户首页</a><span>/</span>
+        <a href="style-a-light.html#products">行业应用</a><span>/</span>
+        <strong id="slot-breadcrumb" style="color: var(--text-primary);"></strong>
+      </div>
+      <a href="style-a-light.html#products" class="crumb-back">← 查看全部行业应用</a>
+    </div>
+  </div>
+
+  <!-- 模块 1：产品首屏 + 产品概览流向图 -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-top">
+        <div class="hero-tag" id="slot-domain"></div>
+        <h1 id="slot-title"></h1>
+        <p class="hero-desc" id="slot-summary"></p>
+        <div class="hero-cta-row">
+          <button type="button" class="btn btn-primary" onclick="openModal()">预约本产品演示</button>
+          <a href="#scenarios" class="btn btn-slate-outline">查看核心业务场景</a>
+          <div class="hero-pillars" id="slot-pillars"></div>
+        </div>
+      </div>
+
+      <div class="overview-diagram-card">
+        <div class="flow-diagram-grid">
+          <div>
+            <div class="flow-col-title" id="slot-left-title"></div>
+            <div class="flow-node-stack" id="slot-left-nodes"></div>
+          </div>
+          <div class="flow-center-stage">
+            <svg class="flow-lines-svg" viewBox="0 0 600 260" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0 44 C85 44, 115 130, 188 130" fill="none" stroke="#94A3B8" stroke-width="1.5"/>
+              <path d="M0 102 C80 102, 115 130, 188 130" fill="none" stroke="#94A3B8" stroke-width="1.5"/>
+              <path d="M0 158 C80 158, 115 130, 188 130" fill="none" stroke="#94A3B8" stroke-width="1.5"/>
+              <path d="M0 216 C85 216, 115 130, 188 130" fill="none" stroke="#94A3B8" stroke-width="1.5"/>
+              <circle cx="188" cy="130" r="4" fill="#FFFFFF" stroke="#64748B" stroke-width="2"/>
+              <path d="M412 130 C485 130, 515 44, 594 44" fill="none" stroke="#D96B74" stroke-width="1.6"/>
+              <path d="M412 130 C485 130, 515 102, 594 102" fill="none" stroke="#D96B74" stroke-width="1.6"/>
+              <path d="M412 130 C485 130, 515 158, 594 158" fill="none" stroke="#D96B74" stroke-width="1.6"/>
+              <path d="M412 130 C485 130, 515 216, 594 216" fill="none" stroke="#D96B74" stroke-width="1.6"/>
+              <circle cx="412" cy="130" r="4" fill="#FFFFFF" stroke="#C21825" stroke-width="2"/>
+              <polygon points="598,44 590,39 590,49" fill="#C21825"/>
+              <polygon points="598,102 590,97 590,107" fill="#C21825"/>
+              <polygon points="598,158 590,153 590,163" fill="#C21825"/>
+              <polygon points="598,216 590,211 590,221" fill="#C21825"/>
+            </svg>
+            <div class="space-orb">
+              <span class="shield-circle">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+              </span>
+              <h3>可信数据空间</h3>
+              <p id="slot-orb-desc"></p>
+            </div>
+          </div>
+          <div>
+            <div class="flow-col-title" id="slot-right-title"></div>
+            <div class="flow-node-stack" id="slot-right-nodes"></div>
+          </div>
+        </div>
+        <div class="overview-footnote">
+          <strong id="slot-footnote-title"></strong>
+          <span id="slot-footnote-desc"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 模块 2：三方角色痛点与破局 -->
+  <section class="band-pain">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-kicker">行业协作难题与破局</div>
+        <h2 class="section-title" id="slot-pain-heading"></h2>
+        <p class="section-desc" id="slot-pain-desc"></p>
+      </div>
+      <div class="pain-columns" id="slot-pains"></div>
+    </div>
+  </section>
+
+  <!-- 模块 3：多端角色服务入口与权限边界 -->
+  <section class="section" id="portals">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-kicker">服务入口与权限边界</div>
+        <h2 class="section-title" id="slot-portals-heading"></h2>
+        <p class="section-desc" id="slot-portals-desc"></p>
+      </div>
+      <div class="portals-grid" id="slot-portals-grid"></div>
+      <div class="portal-base-bar">
+        <span class="portal-base-title">
+          <span class="shield-circle sm">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+          </span>
+          <span>可信数据空间</span>
+        </span>
+        <span class="portal-base-desc" id="slot-portals-base-desc"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       核心业务场景：极简左索引轨 + 无框开放式杂志画报展台
+       ========================================================================= -->
+  <section class="section section-scenarios editorial-mode" id="scenarios">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-kicker">核心应用与业务场景</div>
+        <h2 class="section-title">覆盖公共服务、产业协作与区域治理的典型场景</h2>
+        <p class="section-desc">各方在保留原始业务记录的前提下，围绕惠民服务、商业协同与区域治理开展标准化可信数据协作。</p>
+      </div>
+
+      <div class="sc-editorial">
+        <div class="sc-top-tabs" id="tourism-scene-menu" role="tablist" aria-label="文旅核心业务场景"></div>
+        <div id="tourism-scene-stage"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 模块 4：四方参与者价值辐射图 -->
+  <section class="section" id="value">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-kicker">参与者价值</div>
+        <h2 class="section-title" id="slot-value-heading"></h2>
+        <p class="section-desc" id="slot-value-desc"></p>
+      </div>
+      <div class="value-radial">
+        <div class="value-side" id="slot-value-left"></div>
+        <div class="value-center-hub">
+          <span class="radial-dot tl"></span><span class="radial-dot tr"></span>
+          <span class="radial-dot bl"></span><span class="radial-dot br"></span>
+          <div class="value-orb">
+            <span class="shield-circle">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+            </span>
+            <strong>可信数据空间</strong>
+          </div>
+        </div>
+        <div class="value-side" id="slot-value-right"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 模块 5：底座支撑 + 合规底线承诺 -->
+  <section class="section section-base">
+    <div class="container">
+      <div class="base-head-row">
+        <div class="section-head">
+          <div class="section-kicker">可信底座支撑</div>
+          <h2 class="section-title">本产品重点调用的底座核心能力</h2>
+          <p class="section-desc">直接复用可信数据空间底座的标准化组件，保障安全、授权与审计机制全行业一致。</p>
+        </div>
+        <a href="style-a-light.html#base" class="btn btn-slate-outline btn-sm">查看完整底座架构 →</a>
+      </div>
+      <div class="base-open-grid" id="slot-base-links"></div>
+      <div class="compliance-pledge">
+        <strong id="slot-pledge-title"></strong>
+        <span id="slot-pledge-desc"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 模块 6：关联行业推荐 + 清爽转化收尾 -->
+  <section class="section">
+    <div class="container">
+      <div class="base-head-row">
+        <div class="section-head">
+          <div class="section-kicker">更多行业应用</div>
+          <h2 class="section-title">同底座体系下的相关行业产品</h2>
+        </div>
+        <a href="style-a-light.html#products" class="btn btn-slate-outline btn-sm">浏览全部八大行业 →</a>
+      </div>
+      <div class="related-grid" id="slot-related"></div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-strip">
+        <div>
+          <h2 id="slot-cta-title"></h2>
+          <p id="slot-cta-desc"></p>
+        </div>
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+          <a href="style-a-light.html" class="btn btn-slate-outline">返回门户首页</a>
+          <button type="button" class="btn btn-primary" onclick="openModal()">立即预约演示</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© 2026 可信数据空间 版权所有</div>
+      <div>安全合规 · 隐私保护 · 服务热线：400-800-8899（工作日 9:00-18:00）</div>
+    </div>
+  </footer>
+
+  <!-- 预约演示弹窗（左右分栏宽幅版） -->
+  <div class="modal-backdrop" id="demo-modal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <div class="modal-visual">
+        <img src="images/demo-modal-visual.png" alt="可信数据空间方案咨询" />
+        <div class="modal-visual-overlay">
+          <div class="modal-visual-bar"></div>
+          <h4>可信数据空间方案咨询</h4>
+          <p>专属解决方案架构师一对一沟通，结合您的行业场景提供系统演示与落地规划。</p>
+        </div>
+      </div>
+      <div class="modal-content">
+        <div class="modal-head">
+          <div>
+            <h3>预约产品演示与方案咨询</h3>
+            <p>填写您的联系方式，我们将在 1 个工作日内与您联系</p>
+          </div>
+          <button class="modal-close" type="button" onclick="closeModal()" aria-label="关闭">×</button>
+        </div>
+        <form id="demo-form" onsubmit="submitForm(event)">
+          <div class="form-group">
+            <label>意向咨询产品</label>
+            <input class="form-control" id="modal-product" type="text" readonly style="background: var(--bg-subtle);" />
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label>您的姓名 <span class="req">*</span></label>
+              <input class="form-control" type="text" required placeholder="请输入姓名" />
+            </div>
+            <div class="form-group">
+              <label>联系电话 <span class="req">*</span></label>
+              <input class="form-control" type="tel" required placeholder="请输入手机或座机号" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>所属单位 / 企业名称 <span class="req">*</span></label>
+            <input class="form-control" type="text" required placeholder="请输入机构或公司名称" />
+          </div>
+          <div class="form-group">
+            <label>电子邮箱 <span class="opt">（选填）</span></label>
+            <input class="form-control" type="email" placeholder="用于接收方案资料或会议日程" />
+          </div>
+          <div class="form-group">
+            <label>咨询意向 <span class="opt">（选填）</span></label>
+            <textarea class="form-control" rows="3" placeholder="可简述您关注的业务场景、对接需求或期望演示的重点内容"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 4px;">提交预约申请</button>
+        </form>
+        <div class="submit-success" id="submit-success">
+          <div style="width:52px; height:52px; margin:0 auto 16px; border-radius:50%; background:var(--brand-soft); color:var(--brand); display:grid; place-items:center; font-size:24px; font-weight:700;">✓</div>
+          <h4 style="font-size:19px; margin-bottom:10px;">预约申请已提交</h4>
+          <p style="font-size:14px; color:var(--text-secondary); margin-bottom:22px;">我们的行业解决方案顾问将在 1 个工作日内与您联系，安排专属产品演示。</p>
+          <button type="button" class="btn btn-slate-outline btn-sm" onclick="closeModal()">返回浏览页面</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="portal-template.js"></script>
+  <script>
+    initIndustryTemplate({
+      key: 'tourism',
+      domainLabel: '金融与产业经济 · 文旅行业应用',
+      title: '区域文旅可信数据空间',
+      summary: '主管部门、景区和商户在各自系统中保留原始记录，按约定相互提供和使用数据服务，协同完成资格核验、客群匹配、联合营销与区域消费分析。',
+      pillars: ['惠民服务', '产业协作', '区域治理'],
+      overviewDiagram: {
+        leftTitle: '已有业务系统',
+        leftNodes: ['政务资格库', '景区票务系统', '消费券平台', '门店收银系统'],
+        orbDesc: '各方约定数据用途与范围\n按授权核验、匹配或分析',
+        rightTitle: '文旅应用',
+        rightNodes: ['优待入园', '商户引流', '补贴核对', '消费分析'],
+        footnoteTitle: '数据留存源端，价值全域流通',
+        footnoteDesc: '在尊重各参与方数据权属与商业边界的前提下，推动政务、景区与商户双向协同，构建可持续演进的区域文旅数据生态。'
+      },
+      painSection: {
+        heading: '一趟出游背后，跨机构协作面临哪些现实难题？',
+        desc: '核销、客群和成交数据分散在不同机构。缺少可信的数据流通方式，优惠难送达，补贴和引流成效也难核实。',
+        items: [
+          {
+            role: '政府与主管部门',
+            question: '消费券核销后又退款，补贴该拨多少？',
+            cause: '核销记录在消费券平台、退款流水在门店收银系统，三方各记账，难以核清真实有效交易。',
+            fix: '按订单号跨系统关联核销与退款记录，退款按约自动冲回，精准定位差额并留存复核凭证。'
+          },
+          {
+            role: '游客与本地居民',
+            question: '明明符合条件，订完房才知道有优惠？',
+            cause: '优待资格库与商户优惠分属不同系统，游客重复提交证明，民宿专享价也难以触达目标人群。',
+            fix: '景区按授权源端核验优待资格；平台在隐私沙箱内按授权匹配专享客群，让优惠精准送达。'
+          },
+          {
+            role: '景区与文旅商户',
+            question: '酒店推荐的演出，究竟带来多少成交？',
+            cause: '推荐入口与购票成交记录分散在双方系统，既不敢直接交换客户名单，又难以客观核算引流分成。',
+            fix: '各方保留原始客户资料，由空间按授权匹配客群、代发推广，并按净成交额自动汇总对账。'
+          }
+        ]
+      },
+      portalsSection: {
+        heading: '游客领券、商户推广，各方按权限使用服务',
+        desc: '从政策评估到游客申领，不同参与者通过各自的业务入口协作，只查看获准使用的信息。',
+        items: [
+          { name: '政府监管端', action: '评估政策与补贴成效', user: '主管部门', scope: '参与人数与补贴使用情况', icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6"/></svg>' },
+          { name: '游客小程序', action: '办理优待、领取专属优惠券', user: '游客与居民', scope: '可享的优惠和用券记录', icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>' },
+          { name: '商户工作台', action: '设定专享价、发起推广活动', user: '景区与商户', scope: '本店核销与活动成效汇总', icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l2-5h14l2 5"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/></svg>' },
+          { name: '平台运营后台', action: '管理目录、授权与服务运行', user: '空间运营人员', scope: '服务运行状态与异常工单', icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="9" cy="6" r="2" fill="#FFFFFF"/><circle cx="15" cy="12" r="2" fill="#FFFFFF"/><circle cx="11" cy="18" r="2" fill="#FFFFFF"/></svg>' }
+        ],
+        baseDesc: '按身份和业务用途核定权限，各方通过自己的入口查看获准使用的信息。'
+      },
+      valueSection: {
+        heading: '文旅数据协作能为参与各方带来什么？',
+        desc: '公共服务与市场化应用共享同一可信底座，让参与协作的每一方都能清晰获得回报。',
+        left: [
+          { role: '政府与行业主管部门', title: '了解惠民政策的实际覆盖情况', desc: '开放资格核验服务，结合入园与核销反馈客观评估政策成效。' },
+          { role: '景区与商户', title: '拓展客源，评估合作成效', desc: '商户在不交换客户名单前提下彼此推荐，按活动精准核对成交与退款。' }
+        ],
+        right: [
+          { role: '游客与居民', title: '入园少交证明，消费享专属价', desc: '景区按授权核验优待资格，减少重复提交证明；符合条件可领券享专属价。' },
+          { role: '数据提供方与服务机构', title: '拓展服务机会，按约获得收益', desc: '在保留原始记录与控制权的前提下提供核验或分析服务，按约定参与结算。' }
+        ]
+      },
+      baseLinks: [
+        { num: '底座能力 01', name: '可信接入连接器', desc: '适配政务资格库、景区票务与门店收银系统接口，在供数方源端执行核验规则，仅返回约定结果与回执。' },
+        { num: '底座能力 02', name: '服务目录与按用途授权', desc: '同一项数据服务用于不同业务目的时分别核定权限，入园核验的授权绝不自动外溢至商业推广。' },
+        { num: '底座能力 03', name: '全链路存证与计量对账', desc: '关联服务申请、调用记录、核销与退款回执，让财政补贴复核、商户引流分成与投诉核查有据可查。' }
+      ],
+      compliancePledge: {
+        title: '合规与授权底线承诺',
+        desc: '公共服务和商业推广分别授权。拒绝营销不影响游客办理优待，政府消费券活动也不与商业服务采购绑定。'
+      },
+      relatedProducts: [
+        {
+          href: 'product-finance.html',
+          domain: '金融与产业经济',
+          name: '智慧金融可信数据空间',
+          desc: '连接商业银行、征信机构与公共数据节点，依托隐私计算支撑中小微普惠授信与跨机构反欺诈。',
+          emblemClass: 'red',
+          iconSvg: '<svg width="24" height="24" viewBox="0 0 40 40" fill="none"><path d="M5 14L18.5 5.5L32 14V16.4H5V14Z" fill="#FFFFFF"/><rect x="8" y="18.2" width="3.5" height="10.5" rx="0.8" fill="rgba(255,255,255,0.6)"/><rect x="14.5" y="18.2" width="3.5" height="10.5" rx="0.8" fill="rgba(255,255,255,0.6)"/><circle cx="28" cy="26" r="8" fill="#FFFFFF"/><path d="M24.8 22.5L28 25.8L31.2 22.5M25.2 26.8H30.8M28 25.8V31" stroke="#C21825" stroke-width="2.2" stroke-linecap="round"/></svg>'
+        },
+        {
+          href: 'product-bidding.html',
+          domain: '城市与公共治理',
+          name: '公共资源招投标空间',
+          desc: '面向招投标全流程提供主体资质核验、关联关系密文排查与评标留痕，有效防范围标串标。',
+          emblemClass: '',
+          iconSvg: '<svg width="24" height="24" viewBox="0 0 40 40" fill="none"><rect x="5" y="30" width="22" height="4.8" rx="2" fill="rgba(255,255,255,0.42)"/><rect x="8.5" y="26.5" width="15" height="3.5" rx="1.2" fill="rgba(255,255,255,0.78)"/><g transform="rotate(-38 17 16)"><rect x="10" y="8" width="14" height="8.5" rx="2" fill="#FFFFFF"/></g><circle cx="30.5" cy="11.5" r="6.5" fill="#FFFFFF"/><path d="M27.6 11.5L29.6 13.5L33.5 9.6" stroke="#C21825" stroke-width="2.4" stroke-linecap="round"/></svg>'
+        },
+        {
+          href: 'style-a-light.html#products',
+          domain: '城市与公共治理',
+          name: '城市可信数据空间',
+          desc: '统筹政务公共数据与社会数据供给，安全支撑城市公共数据授权运营与全域治理协同。',
+          emblemClass: '',
+          iconSvg: '<svg width="24" height="24" viewBox="0 0 40 40" fill="none"><rect x="4" y="18" width="9.5" height="16" rx="1.8" fill="rgba(255,255,255,0.4)"/><rect x="26" y="20" width="10" height="14" rx="1.8" fill="rgba(255,255,255,0.52)"/><path fill-rule="evenodd" clip-rule="evenodd" d="M14.2 10H24.8C26 10 27 11 27 12.2V34H12V12.2C12 11 13 10 14.2 10ZM15.5 14.5H18.5V17.5H15.5V14.5ZM20.5 14.5H23.5V17.5H20.5V14.5Z" fill="#FFFFFF"/><rect x="3" y="33.5" width="34" height="2.4" rx="1.2" fill="#FFFFFF"/></svg>'
+        }
+      ],
+      ctaTitle: '共建区域文旅可信数据空间，让跨机构协作更便捷',
+      ctaDesc: '欢迎文旅主管部门、景区、商户与生态伙伴预约演示，获取完整行业解决方案与落地路径。'
+    });
+
+    /* 文旅六大核心场景数据（左纵向导航 + 右延展描述与无文字扁平配图） */
+    const TOURISM_SCENARIOS = [
+      {
+        category: '01 · 公共服务',
+        name: '消费券精准核拨',
+        short: '贯通多业态核销与退款闭环，保障财政补贴精准拨付',
+        desc: '面向餐饮、住宿、景区、演艺等多业态惠民消费券发放场景，依托可信数据空间将发券平台核销记录与门店收银退款流水按订单关联比对。在各方保留原始交易底表的前提下，自动识别退款冲回与拨付差额，让财政补贴核拨更加精准、透明且全程可复核。',
+        image: 'images/scene-coupon.png',
+        imageAlt: '消费券精准核拨概念示意图',
+        values: [
+          { title: '跨系统关联核对', desc: '按订单维度精准关联核销记录与收银流水' },
+          { title: '退款按约自动冲回', desc: '有效交易实时校准，杜绝补贴错拨漏扣' },
+          { title: '全链留痕可复核', desc: '差额与付款凭证一键追溯，支撑财政审计' }
+        ]
+      },
+      {
+        category: '02 · 公共服务',
+        name: '优待资格源端核验',
+        short: '支持长者免票与家庭代办，源端按授权最小化核验',
+        desc: '针对长者免票、特殊群体优待等高频惠民入园场景，打通政务资格认定源与景区检票通道。经游客本人或确认代办的家人授权后，景区仅向源端发起轻量核验并获取合规结论与回执，无需调阅政务原始档案，兼顾便捷无感通行与高敏个人信息保护。',
+        image: 'images/scene-elder.png',
+        imageAlt: '优待资格源端核验概念示意图',
+        values: [
+          { title: '源端最小化核验', desc: '仅返回资格结论与有效期，原始档案不出库' },
+          { title: '支持家庭确认代办', desc: '契合长者出行习惯，同时保留线下窗口兜底' },
+          { title: '入园留痕可评估', desc: '助力主管部门客观掌握惠民政策实际覆盖面' }
+        ]
+      },
+      {
+        category: '03 · 产业协作',
+        name: '客群专享定向定价',
+        short: '隐私沙箱匹配目标客群，商户无需获取名单即可精准拓客',
+        desc: '支持精品民宿、景区与文旅商家针对淡季时段或本地居民等特定人群灵活制定专享优惠策略。可信数据空间按本次活动授权范围在隐私沙箱内完成客群匹配，并由平台统一代发领券触达信息，在零客户名单外泄的前提下帮助商户盘活淡季产能、让游客享受到专属实惠。',
+        image: 'images/scene-pricing.png',
+        imageAlt: '客群专享定向定价概念示意图',
+        values: [
+          { title: '商户自主灵活定价', desc: '按客群与淡旺季精细配置差异化专享权益' },
+          { title: '隐私沙箱定向匹配', desc: '平台统一代发触达，商户全程不接触原始名单' },
+          { title: '成效汇总透明回传', desc: '按活动统计领券、核销与退款，科学评估投入产出' }
+        ]
+      },
+      {
+        category: '04 · 产业协作',
+        name: '跨业态商户互相引流',
+        short: '酒店、剧场与景区双向联合推广，按净成交额自动对账',
+        desc: '围绕酒店住宿、实景演艺与核心景区等互补业态，构建互信的跨机构双向引流通道。合作各方无需交换各自核心会员资料，由可信数据空间按约定规则完成受众匹配与联合推广，并自动关联实际购票成交与退票记录，按真实净成交额核算合作分成，彻底化解联合营销的对账信任难题。',
+        image: 'images/scene-referral.png',
+        imageAlt: '跨业态商户互相引流概念示意图',
+        values: [
+          { title: '互补业态双向拓客', desc: '住宿、观演与游览互为流量入口，放大客源价值' },
+          { title: '零名单交换协作', desc: '客户资产留存各自系统，消除商业机密顾虑' },
+          { title: '净成交额自动清分', desc: '退票订单自动扣减分成基数，结算清晰无争议' }
+        ]
+      },
+      {
+        category: '05 · 区域治理',
+        name: '履约投诉可信核查',
+        short: '跨平台比对预订约定与现场凭证，让消费争议有据可依',
+        desc: '面向住宿差价、服务缩水等典型文旅消费投诉，在游客与受理部门按权限发起核查时，可信数据空间跨平台调取原始预订条件、商户账单与现场付款凭证进行客观比对。所有调阅与人工复核过程均留存完整凭证链条，帮助监管部门高效定责、维护公平健康的区域文旅市场环境。',
+        image: 'images/scene-dispute.png',
+        imageAlt: '履约投诉可信核查概念示意图',
+        values: [
+          { title: '原订单条件精准还原', desc: '跨平台核对预订价格、房型及服务约定条款' },
+          { title: '现场履约凭证比对', desc: '关联商户账单与付款记录，快速厘清事实真相' },
+          { title: '复核留痕依法处置', desc: '支撑有权部门客观认定并畅通反馈申诉渠道' }
+        ]
+      },
+      {
+        category: '06 · 区域治理',
+        name: '全域消费与客流分析',
+        short: '按统一口径汇聚多业态汇总指标，辅助区域治理与客流疏导',
+        desc: '安全协同景区票务、酒店民宿、餐饮商圈、停车流量与城市交通运力等多源数据，各机构在本地按统一统计口径完成脱敏汇总，经授权在空间内进行联合分析。助力区域管理者清晰洞察主题活动的关联消费结构与分时入园高峰，科学指导运力调配与下一轮活动策划。',
+        image: 'images/scene-analytics.png',
+        imageAlt: '全域消费与客流分析概念示意图',
+        values: [
+          { title: '多源统一口径统计', desc: '本地汇总脱敏指标，保障商业数据安全可控' },
+          { title: '客观识别消费结构', desc: '清晰区分关联消费分布，辅助评估活动拉动效应' },
+          { title: '科学预判客流高峰', desc: '结合分时入园与交通运力提前做好错峰疏导' }
+        ]
+      }
+    ];
+
+    let activeTourismScene = 0;
+    function renderTourismScenes() {
+      const menuEl = document.getElementById('tourism-scene-menu');
+      menuEl.innerHTML = TOURISM_SCENARIOS.map((s, idx) => {
+        const num = String(idx + 1).padStart(2, '0');
+        const domain = s.category.split('·')[1].trim();
+        return `
+          <button type="button" class="sc-nav-item ${idx === activeTourismScene ? 'active' : ''}" data-idx="${idx}" role="tab" aria-selected="${idx === activeTourismScene}">
+            <div class="sc-nav-meta"><span>${num}</span><span>${domain}</span></div>
+            <div class="sc-nav-title">${s.name}</div>
+          </button>
+        `;
+      }).join('');
+
+      menuEl.querySelectorAll('.sc-nav-item').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeTourismScene = Number(btn.dataset.idx);
+          renderTourismScenes();
+        });
+      });
+
+      const cur = TOURISM_SCENARIOS[activeTourismScene];
+      const num = String(activeTourismScene + 1).padStart(2, '0');
+      document.getElementById('tourism-scene-stage').innerHTML = `
+        <div class="sc-showcase">
+          <div class="sc-art-stage">
+            <span class="sc-art-watermark" aria-hidden="true">${num}</span>
+            <img src="${cur.image}" alt="${cur.imageAlt}" />
+          </div>
+          <div class="sc-editorial-copy">
+            <div class="sc-copy-main">
+              <div class="sc-copy-kicker">${cur.category}</div>
+              <h3>${cur.name}</h3>
+              <p>${cur.desc}</p>
+            </div>
+            <div class="sc-value-list">
+              ${cur.values.map(v => `
+                <div class="sc-value-row">
+                  <strong>${v.title}</strong>
+                  <span>${v.desc}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+    renderTourismScenes();
+  </script>
+</body>
+</html>
